@@ -2,6 +2,13 @@
 
 Each entry lists what changed, the source that verifies it, and items held back for the owner's decision.
 
+## 2026-11-30 — from uploaded paper and M.Sc. files (third batch)
+
+- Research page: Reynolds range for the full campaign corrected to 38,000–70,000 (HT2025-156087 and IMECE2025-164512 tested at 38,000; GT2025 at 39,000).
+- Research page: added HT2025 result (sintered powder +31% vs wire mesh +19%, Re 38,000→67,000) and IMECE2025 result (80 µm mesh +2.3% vs 100 µm).
+- Research page: added M.Sc. off-grid hybrid microgrid project, Ilha Grande, Brazil (team report, 2021).
+- Not added: CSP Sevilla and smart-grid seminar papers (literature reviews without design or analysis).
+
 ## 2026-11-30 — owner requests (second batch)
 
 - Test vehicle described as a commercial thermal test vehicle (TTV), per owner and Final_TTV_Rig_Final_Equipment_List_2026-09-26.xlsx; diagram labels, rig-design bullet, CV page and resume PDF updated.
