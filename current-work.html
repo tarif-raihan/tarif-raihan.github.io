@@ -201,6 +201,15 @@ img,video{max-width:100%}
 </style>
 <title>Current Work | Md Tarif Raihan</title>
 <meta name="description" content="The data-center liquid-cooling test vehicle, the rotating transpiration-cooling rig, and the NSF CIBERCATSS differentiable inverse model.">
+<link rel="canonical" href="https://tarif-raihan.github.io/current-work.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b5a85'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ETR%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Md Tarif Raihan">
+<meta property="og:title" content="Current Work | Md Tarif Raihan">
+<meta property="og:description" content="The data-center liquid-cooling test vehicle, the rotating transpiration-cooling rig, and the NSF CIBERCATSS differentiable inverse model.">
+<meta property="og:url" content="https://tarif-raihan.github.io/current-work.html">
+<meta property="og:image" content="https://tarif-raihan.github.io/media/catalyst-lab.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 // Inside Google Sites (an iframe), Google's menu is the only menu; hide this site's own menu.
 if (window.self !== window.top) document.documentElement.classList.add("embedded");
@@ -262,7 +271,7 @@ details.more[open] summary{margin-bottom:8px}
   <div class="sec-head">
     <p class="label">Current work</p>
     <h1 id="models-h">Models that a controller can trust, tested on hardware</h1>
-    <p>Two platforms carry the porous-media work forward: a liquid-cooling test vehicle for the Catalyst project, and a rotating rig for transpiration cooling inside a spinning turbine-blade channel. Below them is the <a href="#cibercatss">NSF CIBERCATSS inverse model</a>, which reads a porous wall’s structure from its temperatures.</p>
+    <p>Two platforms carry the porous-media work forward: a liquid-cooling test vehicle for the Catalyst project, and a rotating rig for transpiration cooling inside a spinning turbine-blade channel. Below them are an open-source <a href="#plant-model">chiller–CDU plant model</a> and the <a href="#cibercatss">NSF CIBERCATSS inverse model</a>, which reads a porous wall’s structure from its temperatures.</p>
   </div>
 
   <div class="two">
@@ -312,7 +321,8 @@ details.more[open] summary{margin-bottom:8px}
       <ul class="plain-list">
         <li>A physics-informed neural-network surrogate of the loop, written in Python and trained on 10,000 simulated operating points, with four control and monitoring functions and a Streamlit dashboard. It will be checked against the hardware before it is trusted for control.</li>
         <li>Planned comparison: physics-based versus learned controllers on pumping energy and heat-source temperature, against a conventional feedback baseline.</li>
-        <li>Additively manufactured porous copper cold-plate cartridges (simple-cubic lattice, 60% porosity) with matching permeability test coupons. Trial parts are being sourced.</li>
+        <li>Cold-plate design for the Catalyst project: a copper cartridge (40 × 40 × 3.75 mm) with a 15 × 15 × 2.25 mm simple-cubic lattice at 60% porosity, under a stainless-steel cover that feeds the lattice through four inlet and five outlet slots. CAD and fabrication requirements are complete; printed parts and permeability coupons are being sourced.</li>
+        <li>A preliminary Python finite-volume model (LTNE, Darcy–Forchheimer) screens this design. It is not yet calibrated or validated against measurements.</li>
         <li>Wrote the rig's safety, calibration and maintenance procedures.</li>
       </ul>
     </div>
@@ -358,6 +368,32 @@ details.more[open] summary{margin-bottom:8px}
       <p style="margin-top:12px">The lab's rotating two-pass channel models the mid-chord cooling passage of a turbine blade, but its solid heated wall cannot pass coolant. The redesign replaces that wall with a porous titanium plate heated without contact, catches all the air that passes through it in a sealed hood, and measures pressure drop and blowing ratio while spinning.</p>
       <p>The aim is first data on how Coriolis and buoyancy effects change transpiration cooling in a rotating channel. We found no such rig in the papers we reviewed. The data will also test the LTNE solvers.</p>
     </div>
+  </div>
+</section>
+
+<section id="plant-model" aria-labelledby="plant-h">
+  <div class="sec-head">
+    <p class="label">Open source · Modelica · October 2026</p>
+    <h2 id="plant-h">From the cold plate to the chiller plant</h2>
+    <p>A cold plate is one part of a larger cooling system. To see how control choices change plant energy, I built a system-level model of a liquid-cooled rack pod: chiller, facility water loop, coolant distribution unit (CDU) and the rack cold-plate loop.</p>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h3>What the model does</h3>
+      <ul class="plain-list">
+        <li>Built with the Modelica Buildings Library and simulated in OpenModelica; 200 kW of rack heat at full load on a 24-hour IT-load profile.</li>
+        <li>The CDU is a counter-flow plate heat exchanger (effectiveness–NTU); cold plates receive 30 °C supply water in both cases.</li>
+        <li>Compares two control sequences: a fixed 12 °C chiller setpoint, and a setpoint reset (12–24 °C) with variable-speed CDU pumping.</li>
+      </ul>
+      <table class="spec" style="margin-top:12px">
+        <tr><th>Day-2 cooling energy</th><td>Baseline 653 kWh · Reset 339 kWh</td></tr>
+        <tr><th>Cooling energy / IT heat</th><td>0.19 · 0.10</td></tr>
+        <tr><th>Max cold-plate outlet</th><td>39.0 °C · 40.1 °C</td></tr>
+      </table>
+      <p class="note">The chiller is a fixed fraction of Carnot COP with no lift limit or part-load penalty, so the saving is an upper bound, not a plant estimate. A manufacturer-curve chiller is the next extension.</p>
+      <p style="margin-top:12px"><a href="https://github.com/tarif-raihan/chiller-cdu-loop" target="_blank" rel="noopener">Model, scripts and results on GitHub ↗</a></p>
+    </div>
+    <figure style="margin:0"><img src="media/plant-model-timeseries.webp" alt="Three time-series panels over one day: chiller setpoint, cold-plate loop temperatures, and cooling power for the baseline and supply-reset control sequences" width="1100" height="1179" loading="lazy" style="width:100%;height:auto;border-radius:3px;display:block;background:#fff"><figcaption>Chiller setpoint, cold-plate loop temperatures and cooling power over one simulated day, baseline vs. supply reset.</figcaption></figure>
   </div>
 </section>
 

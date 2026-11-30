@@ -189,6 +189,7 @@ img,video{max-width:100%}
 .bar nav a[aria-current="page"]{color:var(--coolant);text-decoration:underline;text-underline-offset:.35em}
 .bar .who[aria-current="page"]{color:var(--ink)}
 .sec-head h1{font-size:clamp(1.6rem,3.2vw,2.1rem);font-weight:650;letter-spacing:-.01em}
+.avail{margin-top:20px;font-family:var(--mono);font-size:.85rem;color:var(--coolant)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:none}
 .steps a{display:grid;gap:8px;align-content:start;height:100%;padding:22px;border:1px solid var(--rule);border-top:4px solid var(--coolant);border-radius:4px;background:var(--surface);color:var(--ink);text-decoration:none}
 .steps a:hover{border-color:var(--coolant)}
@@ -208,8 +209,18 @@ img,video{max-width:100%}
 @media (max-width:860px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.pages{grid-template-columns:minmax(0,1fr)}}
 </style>
-<title>Md Tarif Raihan | Porous-Media Cooling Research</title>
+<title>Md Tarif Raihan | Thermal-Fluids Engineer: Porous-Media and Data-Center Liquid Cooling</title>
 <meta name="description" content="Md Tarif Raihan: porous-media cooling for high-heat-flux aerospace and data-center systems. Experiments, non-equilibrium models, and model-based control.">
+<link rel="canonical" href="https://tarif-raihan.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b5a85'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ETR%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Md Tarif Raihan">
+<meta property="og:title" content="Md Tarif Raihan | Thermal-Fluids Engineer: Porous-Media and Data-Center Liquid Cooling">
+<meta property="og:description" content="Md Tarif Raihan: porous-media cooling for high-heat-flux aerospace and data-center systems. Experiments, non-equilibrium models, and model-based control.">
+<meta property="og:url" content="https://tarif-raihan.github.io/">
+<meta property="og:image" content="https://tarif-raihan.github.io/media/catalyst-lab.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Md Tarif Raihan", "url": "https://tarif-raihan.github.io/", "image": "https://tarif-raihan.github.io/media/catalyst-lab.jpg", "jobTitle": "Ph.D. Candidate, Mechanical Engineering", "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Wisconsin–Milwaukee"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Technische Hochschule Ingolstadt"}, {"@type": "CollegeOrUniversity", "name": "Chittagong University of Engineering and Technology"}], "knowsAbout": ["transpiration cooling", "porous-media heat transfer", "data-center liquid cooling", "cold plates", "local thermal non-equilibrium modeling", "physics-informed neural networks", "thermal control", "industrial energy efficiency", "heat pumps"], "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "Certified Energy Manager (CEM)"}, "sameAs": ["https://scholar.google.com/citations?user=m9F6rOwAAAAJ", "https://www.linkedin.com/in/md-tarif-raihan/", "https://github.com/tarif-raihan"]}</script>
 <script>
 // Old one-page links (e.g. from Google Sites embeds) open the matching page.
 (function(){var m={arc:'research.html?gs',next:'research.html?gs#next',experiment:'experiment.html?gs',models:'current-work.html?gs','ttv-t':'current-work.html?gs#ttv-t','rot-t':'current-work.html?gs#rot-t',publications:'publications.html?gs',funding:'funding.html?gs',teaching:'teaching.html?gs',background:'background.html?gs',contact:'contact.html?gs',news:'news.html?gs',awards:'awards.html?gs',cv:'cv.html?gs'};var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();
@@ -282,6 +293,7 @@ details.more[open] summary{margin-bottom:8px}
       <div><b>6 ASME conference papers</b><span>5 first-author, 2025–2026</span></div>
       <div><b>Certified Energy Manager</b><span>36 U.S. plants assessed with the DOE ITAC</span></div>
     </div>
+    <p class="avail">Open to postdoctoral, faculty, national-laboratory and R&amp;D roles in thermal management from 2027.</p>
     <div class="links">
       <a href="https://scholar.google.com/citations?user=m9F6rOwAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
       <a href="https://www.linkedin.com/in/md-tarif-raihan/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -306,7 +318,7 @@ details.more[open] summary{margin-bottom:8px}
     <li><a href="experiment.html"><i>1 · Measure</i><b>Build the experiment</b><span>Four test rigs, four porous specimens, Reynolds numbers from 38,000 to 70,000, and infrared surface mapping.</span></a></li>
     <li><a href="research.html"><i>2 · Explain</i><b>Model what the data show</b><span>Physics models checked against my own measurements. Result: solid conductivity matters most.</span></a></li>
     <li><a href="experiment.html#rig-b"><i>3 · Control</i><b>Let the model act</b><span>Python control code on a LabJack drives the coolant flow; the next step is a physics-informed neural network.</span></a></li>
-    <li><a href="current-work.html"><i>4 · Apply</i><b>Cool high-power electronics</b><span>The same physics, applied to data-center liquid cooling in a $50,000 Catalyst project I wrote and lead.</span></a></li>
+    <li><a href="current-work.html"><i>4 · Apply</i><b>Cool high-power electronics</b><span>Data-center liquid cooling: a $50,000 Catalyst cold-plate project I wrote and lead, and an open-source chiller–CDU plant model.</span></a></li>
   </ol>
   <h2 class="more-h">More about my work</h2>
   <nav class="pages" aria-label="More pages">
