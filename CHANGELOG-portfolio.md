@@ -2,6 +2,10 @@
 
 Each entry lists what changed, the source that verifies it, and items held back for the owner's decision.
 
+## 2026-11-30 — general full CV
+
+- Added assets/Md_Tarif_Raihan_CV.pdf (5-page general CV, no phone number or job-posting reference) and linked it from the CV page next to the two-page resume.
+
 ## 2026-11-30 — owner decisions (fourth batch)
 
 - IJECE 2026 (J4) author order confirmed by owner: Raihan, Nourin, Amano. Publications page and resume PDF corrected.
