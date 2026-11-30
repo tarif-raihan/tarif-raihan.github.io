@@ -279,21 +279,21 @@ details.more[open] summary{margin-bottom:8px}
       <h3>Data-center thermal test vehicle <span class="status">Hardware validation in progress</span></h3>
       <div class="schem-wrap" style="margin-top:14px">
       <svg class="schem" viewBox="0 0 600 330" role="img" aria-labelledby="ttv-title">
-        <title id="ttv-title">Schematic of the planned liquid-cooling test vehicle: heated copper block and cold plate on a pumped loop, sensors to a LabJack, and a Jetson edge computer setting pump speed</title>
+        <title id="ttv-title">Schematic of the liquid-cooling test rig: a commercial thermal test vehicle under the cold plate on a pumped loop, a plate heat exchanger to a chiller, sensors to a LabJack, and a Jetson edge computer setting pump speed</title>
         <defs>
           <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
           <marker id="sh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="sighead" d="M0,0 L10,5 L0,10 z"/></marker>
         </defs>
         <rect class="hot" x="30" y="40" width="170" height="54" rx="3"/>
-        <text x="115" y="62" text-anchor="middle">Copper heat block</text>
-        <text class="sm" x="115" y="80" text-anchor="middle">cartridge heaters</text>
+        <text x="115" y="62" text-anchor="middle">Thermal test vehicle</text>
+        <text class="sm" x="115" y="80" text-anchor="middle">commercial TTV · DC supply</text>
         <rect class="cool" x="30" y="94" width="170" height="34" rx="3"/>
         <text x="115" y="115" text-anchor="middle">Cold plate</text>
         <rect class="box" x="290" y="94" width="120" height="34" rx="3"/>
         <text x="350" y="115" text-anchor="middle">Pump (PWM)</text>
         <rect class="box" x="290" y="190" width="120" height="40" rx="3"/>
-        <text x="350" y="208" text-anchor="middle">Heat rejection</text>
-        <text class="sm" x="350" y="222" text-anchor="middle">and reservoir</text>
+        <text x="350" y="208" text-anchor="middle">Plate HX</text>
+        <text class="sm" x="350" y="222" text-anchor="middle">to chiller</text>
         <path class="pipe" d="M200,111 H288" marker-end="url(#ah)"/>
         <path class="pipe" d="M350,128 V188" marker-end="url(#ah)"/>
         <path class="pipe" d="M290,210 H115 V130" marker-end="url(#ah)"/>
@@ -316,9 +316,10 @@ details.more[open] summary{margin-bottom:8px}
       </svg>
       </div>
       <p class="swipe-hint" aria-hidden="true">← Swipe to see the whole diagram →</p>
-      <p class="note">Schematic drawn from the project description, not the as-built rig.</p>
+      <p class="note">Simplified schematic of the rig design.</p>
       <figure style="margin:14px 0 0"><img src="media/catalyst-lab.jpg" alt="Wiring the cooling platform with Prof. Amano" width="750" height="500" style="width:100%;height:auto;border-radius:3px;display:block"><figcaption>Wiring the platform with Prof. Amano, 2026. Photo: UWM College of Engineering &amp; Applied Science.</figcaption></figure>
       <ul class="plain-list">
+        <li>Rig design: a commercial thermal test vehicle (TTV) stands in for the processor, powered by a programmable DC supply (about 500 W design point). A D5 PWM pump is the only actuator. Heat leaves through a brazed-plate heat exchanger to a recirculating chiller, and a 400 W trim heater sets the cold-plate inlet temperature. Type-T probes at the cold-plate inlet and outlet, a flow meter and a pump-power sensor feed a LabJack T7-Pro. A loss-of-flow switch and an over-temperature controller cut heater power independently of the computer.</li>
         <li>A physics-informed neural-network surrogate of the loop, written in Python and trained on 10,000 simulated operating points, with four control and monitoring functions and a Streamlit dashboard. It will be checked against the hardware before it is trusted for control.</li>
         <li>Planned comparison: physics-based versus learned controllers on pumping energy and heat-source temperature, against a conventional feedback baseline.</li>
         <li>Cold-plate design for the Catalyst project: a copper cartridge (40 × 40 × 3.75 mm) with a 15 × 15 × 2.25 mm simple-cubic lattice at 60% porosity, under a stainless-steel cover that feeds the lattice through four inlet and five outlet slots. CAD and fabrication requirements are complete; printed parts and permeability coupons are being sourced.</li>
@@ -441,7 +442,7 @@ details.more[open] summary{margin-bottom:8px}
 
   <div class="two" style="margin-top:clamp(24px,4vw,48px)">
     <div class="panel">
-      <h3>Recovering a graded porosity <span class="status">Synthetic data</span></h3>
+      <h3>Recovering a graded porosity <span class="status">Numerical twin test</span></h3>
       <p>Twin experiment: impose a known profile ε(z) = ε₀(1 + αz/L) with ε₀ = 0.40 and α = 0.50, generate temperatures, add noise, then recover both numbers starting from a wrong uniform guess (ε₀ = 0.35, α = 0).</p>
       <table class="spec" style="margin-top:8px">
         <tr><th>What the model sees</th><td>ε₀ (true 0.40) · α (true 0.50)</td></tr>
@@ -472,7 +473,7 @@ details.more[open] summary{margin-bottom:8px}
       <table class="spec" style="margin-top:8px">
         <tr><th>Forward model, verified</th><td>Done</td></tr>
         <tr><th>Validation on powder plates</th><td>Done</td></tr>
-        <tr><th>Graded-porosity inversion</th><td>Shown on synthetic data</td></tr>
+        <tr><th>Graded-porosity inversion</th><td>Shown in a numerical twin test</td></tr>
         <tr><th>Inversion from measured IR data</th><td>Planned</td></tr>
         <tr><th>GPU design of graded plates</th><td>Planned</td></tr>
       </table>

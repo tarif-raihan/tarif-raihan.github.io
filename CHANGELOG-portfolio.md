@@ -2,6 +2,12 @@
 
 Each entry lists what changed, the source that verifies it, and items held back for the owner's decision.
 
+## 2026-11-30 — owner requests (second batch)
+
+- Test vehicle described as a commercial thermal test vehicle (TTV), per owner and Final_TTV_Rig_Final_Equipment_List_2026-09-26.xlsx; diagram labels, rig-design bullet, CV page and resume PDF updated.
+- "Synthetic data" labels in the CIBERCATSS section renamed "Numerical twin test" (method unchanged and still stated as not yet applied to measured data).
+- M.Sc. course projects (Warsaw passive house, Vienna heat pump, Munich brewery, NREL Phase VI CFD) added to the Research page, from the CV of 2026-11-27.
+
 ## 2026-11-30 — owner decisions
 
 - Confirmed by owner: 36 plants assessed (14 led); Ph.D. expected May 2027; HT2026 authors are Raihan and Amano only. Site already matched; no page changes needed.
@@ -22,6 +28,5 @@ Each entry lists what changed, the source that verifies it, and items held back 
 - CV page and resume PDF regenerated with the items above.
 
 **Held for owner decision (not changed)**
-- Test vehicle heater: cartridge-heated copper block (site) vs commercial TTV (newest CV).
 - GT2025 effectiveness figures in older CVs (18–22%; 31% vs 19%).
 - JERT DOI 10.1115/1.4072749 not found by web search on 2026-11-27.
