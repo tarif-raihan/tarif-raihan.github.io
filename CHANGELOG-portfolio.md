@@ -2,6 +2,12 @@
 
 Each entry lists what changed, the source that verifies it, and items held back for the owner's decision.
 
+## 2026-11-30 — owner decisions (fourth batch)
+
+- IJECE 2026 (J4) author order confirmed by owner: Raihan, Nourin, Amano. Publications page and resume PDF corrected.
+- JERT confirmed by owner: doi:10.1115/1.4072749, vol. 2, issue 12, article 121701. Added to Publications page and resume PDF.
+- Owner confirmed the SS316L data 0.54/0.60/0.64 belong to the GT2025 specimen. The wire-mesh comparison on the Research page is now cited to the IMECE2025 80/100 µm mesh data (+18–19%) instead of the HT2025 wire-mesh values.
+
 ## 2026-11-30 — from uploaded paper and M.Sc. files (third batch)
 
 - Research page: Reynolds range for the full campaign corrected to 38,000–70,000 (HT2025-156087 and IMECE2025-164512 tested at 38,000; GT2025 at 39,000).
