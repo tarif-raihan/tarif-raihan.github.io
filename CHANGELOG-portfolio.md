@@ -2,6 +2,10 @@
 
 Each entry lists what changed, the source that verifies it, and items held back for the owner's decision.
 
+## 2026-11-30 — owner decisions
+
+- Confirmed by owner: 36 plants assessed (14 led); Ph.D. expected May 2027; HT2026 authors are Raihan and Amano only. Site already matched; no page changes needed.
+
 ## 2026-11-30 — branch `portfolio-audit-2026-11-30` (not deployed)
 
 **Added (verified)**
@@ -18,9 +22,6 @@ Each entry lists what changed, the source that verifies it, and items held back 
 - CV page and resume PDF regenerated with the items above.
 
 **Held for owner decision (not changed)**
-- 36 vs 26 plants assessed; "led 14".
-- Graduation month (May vs July/August 2027).
-- HT2026 author list (site: Raihan, Amano; records: also Shaker, Al Hamad, Nourin).
 - Test vehicle heater: cartridge-heated copper block (site) vs commercial TTV (newest CV).
 - GT2025 effectiveness figures in older CVs (18–22%; 31% vs 19%).
 - JERT DOI 10.1115/1.4072749 not found by web search on 2026-11-27.
